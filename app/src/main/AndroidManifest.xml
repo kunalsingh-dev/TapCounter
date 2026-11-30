@@ -3,6 +3,9 @@
 
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Floating counter pad over other apps. The user allows it in Settings > Display over other apps. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- Normal (auto-granted) permission that satisfies Android 14's requirement for a
          connectedDevice foreground service even if the user denies Bluetooth permission. -->
     <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
@@ -75,5 +78,14 @@
             android:name=".headset.HeadsetService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
+
+        <service
+            android:name=".floating.FloatingCounterService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="floating_counter_pad" />
+        </service>
     </application>
 </manifest>

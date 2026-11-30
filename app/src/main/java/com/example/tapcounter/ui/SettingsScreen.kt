@@ -86,6 +86,8 @@ fun SettingsScreen(app: TapCounterApp, onBack: () -> Unit, onLearn: () -> Unit, 
             Button(onClick = onCounters, modifier = Modifier.fillMaxWidth()) { Text("Manage counters") }
         }
 
+        FloatingCounterSection()
+
         SectionCard("Name and picture of the open counter") {
             OutlinedTextField(
                 value = d.godName,

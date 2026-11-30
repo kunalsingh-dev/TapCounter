@@ -5,10 +5,10 @@ Counts with the screen, any Bluetooth headset button and the phone volume keys. 
 ## Deploy from your phone (Termux + GitHub Actions)
 1. Download the zip, then in Termux:
    ```
-   cd ~ && rm -rf final && mkdir final && unzip -oq ~/storage/downloads/TapCounter-FINAL4.zip -d final
-   bash ~/final/TC-FINAL4/deploy.sh
+   cd ~ && rm -rf final && mkdir final && unzip -oq ~/storage/downloads/TapCounter-FINAL5.zip -d final
+   bash ~/final/TC-FINAL5/deploy.sh
    ```
-   To deploy to a branch instead of main:  `BRANCH=my-branch bash ~/final/TC-FINAL4/deploy.sh`
+   To deploy to a branch instead of main:  `BRANCH=my-branch bash ~/final/TC-FINAL5/deploy.sh`
    If it cannot find your GitHub name:  `GH_USER=yourname bash ...`
 2. Paste a fresh GitHub token (classic, scopes **repo** + **workflow**) when asked, then delete it on GitHub.
 3. github.com/YOUR_USER/TapCounter/actions: wait ~10 min for the green tick.
@@ -67,3 +67,15 @@ app/src/main/assets/             MobileFaceNet.tflite (see docs/THIRD_PARTY.md)
 app/src/test/                    native + Kotlin unit tests
 .github/workflows/android.yml    CI: tests + APK + GitHub Release
 ```
+
+
+## Floating counter (count with just the screen)
+
+Settings > **Floating counter**. A small pad floats over any app (video, notes, browser):
+touch it = +1 on the open counter (same history and mala as the main screen).
+
+1. Turn on "Show the floating counter". First time, Android opens "Display over other apps":
+   allow it for this app, come back, and turn the switch on again.
+2. Shape: round button (ring + number) or a tall side strip you can hit without looking.
+3. Drag it where your thumb rests. "Lock the position" makes every touch count the instant it lands.
+4. Stop it with the same switch, or the Stop button in the notification.

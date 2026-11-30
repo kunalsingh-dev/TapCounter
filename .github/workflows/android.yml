@@ -44,8 +44,12 @@ jobs:
       - name: Show the Gradle error on the run page
         if: failure()
         run: |
-          msg=$(grep -E -A4 '^e: |error:|What went wrong|FAILED' gradle.log | head -25 | sed ':a;N;$!ba;s/\n/%0A/g' || true)
-          echo "::error title=Gradle error (tests)::${msg}"
+          errs=$(grep -E '^e: ' gradle.log | sed -E 's#file:///[^ ]*/app/src/(main|test)/java/com/example/tapcounter/#.../#' | head -12 || true)
+          if [ -z "$errs" ]; then
+            errs=$(grep -E -A6 'What went wrong' gradle.log | head -14 || true)
+          fi
+          msg=$(printf '%s' "$errs" | sed ':a;N;$!ba;s/\n/%0A/g')
+          echo "::error title=Kotlin error (tests)::${msg}"
           { echo '### Gradle error (tests)'; echo '```'; grep -E -A6 '^e: |error:|What went wrong|FAILED' gradle.log | head -60 || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Gradle log
@@ -89,8 +93,12 @@ jobs:
       - name: Show the Gradle error on the run page
         if: failure()
         run: |
-          msg=$(grep -E -A4 '^e: |error:|What went wrong|FAILED' gradle.log | head -25 | sed ':a;N;$!ba;s/\n/%0A/g' || true)
-          echo "::error title=Gradle error (build)::${msg}"
+          errs=$(grep -E '^e: ' gradle.log | sed -E 's#file:///[^ ]*/app/src/(main|test)/java/com/example/tapcounter/#.../#' | head -12 || true)
+          if [ -z "$errs" ]; then
+            errs=$(grep -E -A6 'What went wrong' gradle.log | head -14 || true)
+          fi
+          msg=$(printf '%s' "$errs" | sed ':a;N;$!ba;s/\n/%0A/g')
+          echo "::error title=Kotlin error (build)::${msg}"
           { echo '### Gradle error (build)'; echo '```'; grep -E -A6 '^e: |error:|What went wrong|FAILED' gradle.log | head -60 || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Gradle log
