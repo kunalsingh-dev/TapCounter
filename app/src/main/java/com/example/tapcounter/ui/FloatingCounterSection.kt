@@ -86,6 +86,14 @@ fun FloatingCounterSection() {
             onClick = { prefs.resetPositions() },
             modifier = Modifier.fillMaxWidth(),
         ) { Text("Put it back in the default place") }
+        OutlinedButton(
+            onClick = {
+                runCatching {
+                    context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text("Keep it running (battery settings)") }
         Text(
             "Counts go to the open counter, with the same history and mala as the main screen. Turn it off from this switch or the Stop button in the notification. Some phones (Xiaomi, Oppo, Vivo) also need Battery > No restrictions for this app so they do not close it.",
             style = MaterialTheme.typography.bodySmall,

@@ -46,6 +46,7 @@ class FloatingCounterView(context: Context) : View(context) {
     private var lastX = 0f
     private var lastY = 0f
     private var moved = false
+    private var extraFinger = false
 
     private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -135,12 +136,13 @@ class FloatingCounterView(context: Context) : View(context) {
                 lastX = e.rawX
                 lastY = e.rawY
                 moved = false
+                extraFinger = false
                 pressedNow = true
                 invalidate()
                 if (positionLocked) onTap?.invoke() // fastest: count on touch-down
             }
             MotionEvent.ACTION_MOVE -> {
-                if (!positionLocked) {
+                if (!positionLocked && !extraFinger) {
                     if (!moved && hypot(e.rawX - downX, e.rawY - downY) > slop) moved = true
                     if (moved) {
                         onDrag?.invoke((e.rawX - lastX).toInt(), (e.rawY - lastY).toInt())
@@ -149,11 +151,18 @@ class FloatingCounterView(context: Context) : View(context) {
                     }
                 }
             }
+            MotionEvent.ACTION_POINTER_DOWN -> {
+                // A second finger on the pad: count it too, and never treat this touch as a drag.
+                extraFinger = true
+                onTap?.invoke()
+            }
             MotionEvent.ACTION_UP -> {
                 pressedNow = false
                 invalidate()
-                if (!positionLocked) {
+                if (!positionLocked && !extraFinger) {
                     if (moved) onDragEnd?.invoke() else onTap?.invoke()
+                } else if (moved) {
+                    onDragEnd?.invoke()
                 }
             }
             MotionEvent.ACTION_CANCEL -> {
